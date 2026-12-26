@@ -119,10 +119,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ⭐ Download
   downloadBtn.addEventListener("click", () => {
-    const link = document.createElement("a");
-    link.download = "Myphoto.png";
-    link.href = canvas.toDataURL("image/png");
-    link.click();
+        canvas.toBlob((blob) => {
+      if (!blob) {
+        alert("ดาวน์โหลดไม่สำเร็จ ลองใหม่อีกครั้งนะคะ");
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "Myphoto.png";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    }, "image/png");
   });
 
   // ⭐ Restart
